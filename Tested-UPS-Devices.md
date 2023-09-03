@@ -1,10 +1,10 @@
 Please add any UPS devices that you have tested to the list below:
 
 Legend:
-Fully Operational = ✓
+Fully Operational = ✅
 Partially Operational = ⚠️
-Not Operational = 🅧
+Not Operational = ❌
 
 Manufacturer | Model | Driver | Status | Notes |
 ------------ | ----- | ------ | ------ | ----- |
-CPS | LX1325GU | usbhid-ups | ✓ |  |
+CPS | LX1325GU | usbhid-ups | ✅ |  |
