@@ -12,3 +12,4 @@ Not Operational = ❌
 Manufacturer | Model | Driver | Status | Notes |
 ------------ | ----- | ------ | ------ | ----- |
 CPS | LX1325GU | usbhid-ups | ✅ |  |
+CPS | CST135XLU | usbhid-ups | ✅ |  |
