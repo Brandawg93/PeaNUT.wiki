@@ -16,3 +16,4 @@ CPS | CST135XLU | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
 APC | Back-UPS 1500M2 | usbhid-ups | ✅ |  |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
+APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
