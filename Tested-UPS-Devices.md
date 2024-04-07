@@ -14,6 +14,7 @@ Manufacturer | Model | Driver | Status | Notes |
 CPS | LX1325GU | usbhid-ups | ✅ |  |
 CPS | CST135XLU | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
+CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
 APC | Back-UPS 1500M2 | usbhid-ups | ✅ |  |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
 Eaton | Ellipse PRO 650 | usbhid-ups | ✅ |  |
