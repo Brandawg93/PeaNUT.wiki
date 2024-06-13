@@ -13,6 +13,7 @@ Manufacturer | Model | Driver | Status | Notes |
 ------------ | ----- | ------ | ------ | ----- |
 CPS | LX1325GU | usbhid-ups | ✅ |  |
 CPS | CST135XLU | usbhid-ups | ✅ |  |
+CPS | CP900AVR2 | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
 CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
 CPS | OR2200LCDRT2U | usbhid-ups | ✅ |  |
