@@ -25,6 +25,6 @@ Eaton | Ellipse PRO 650 | usbhid-ups | ✅ |  |
 APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
 APC | Back-UPS BX950MI | usbhid-ups | ✅ | No "Output Voltage" |
 APC | Back-UPS ES 600M1 | usbhid-ups | ✅ | No "Output Voltage" |
-APC | Smart-UPS SUA2200RM2U w/ AP9617 | snmp-ups | ✅ | No "Output Voltage" |
+APC | Smart-UPS SUA2200RM2U w/ AP9617 | snmp-ups | ✅ | |
 APC | Smart-UPS SMT2200RM2UC | usbhid-ups | ✅ | No "Current Load" |
 APC | Back-UPS BE750G | usbhid-ups | ✅ | No "Output Voltage" |
