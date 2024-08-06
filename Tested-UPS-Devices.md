@@ -16,6 +16,7 @@ CPS | CST135XLU | usbhid-ups | ✅ |  |
 CPS | CP900AVR2 | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
 CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
+CPS | OR500LCDRM1Ua | usbhid-ups | ✅ |  |
 CPS | OR2200LCDRT2U | usbhid-ups | ✅ |  |
 APC | Back-UPS 1500M2 | usbhid-ups | ✅ |  |
 APC | Back-UPS RS 1200SI | usbhid-ups | ✅ |  |
