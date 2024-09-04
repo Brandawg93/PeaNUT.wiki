@@ -29,3 +29,4 @@ APC | Smart-UPS SUA2200RM2U w/ AP9617 | snmp-ups | ✅ | |
 APC | Smart-UPS SMT2200RM2UC | usbhid-ups | ✅ | No "Current Load" |
 APC | Back-UPS BE750G | usbhid-ups | ✅ | No "Output Voltage" |
 APC | Back-UPS BE850G2-GR | usbhid-ups | ✅ | No "Output Voltage" |
+PPC | PowerWalker VI 2200 SHL | usbhid-ups | ✅ | Serial number always zeros |
