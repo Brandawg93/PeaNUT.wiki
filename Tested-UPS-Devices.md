@@ -19,6 +19,7 @@ CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
 CPS | OR500LCDRM1Ua | usbhid-ups | ✅ |  |
 CPS | OR2200LCDRT2U | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 1050M | usbhid-ups | ✅ |  |
+APC | Back-UPS XS 1500G | usbhid-ups | ✅ |  |
 APC | Back-UPS 1500M2 | usbhid-ups | ✅ |  |
 APC | Back-UPS RS 1200SI | usbhid-ups | ✅ |  |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
