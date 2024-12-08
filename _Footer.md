@@ -1,0 +1,1 @@
+Eaton	5PX 1500IRT 	netxml-ups	✅	
