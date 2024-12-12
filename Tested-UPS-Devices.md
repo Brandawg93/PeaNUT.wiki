@@ -26,6 +26,7 @@ APC | Back-UPS RS 1200SI | usbhid-ups | ✅ |  |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
 Eaton | 3S 850 | usbhid-ups | ✅ |  |
 Eaton | 5E 900 G2 | usbhid-ups | ✅ |  |
+Eaton | 5PX 1500IRT | netxml-upss | ✅ |  |
 Eaton | Eaton 5E 1600 G2 | usbhid-ups | ✅ |  |
 Eaton | Ellipse PRO 650 | usbhid-ups | ✅ |  |
 APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
