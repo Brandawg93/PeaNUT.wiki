@@ -17,7 +17,7 @@ services:
     devices:
       - /dev/bus/usb # Give container access to USB devices
     ports:
-      - "3493:3493"  # Expose port 3493 to allow access from other devices
+      - "3493:3493"  # Expose port 3493 to allow access from other devices (for example, I use it to add the UPS to Home Assistant for persistant data tracking, instead of using Influx DB and Grafana)
     environment:
       - API_USER=upsmon #default user, change if desired
       - API_PASSWORD=supersecretpassword1234 # your password, change to your own
