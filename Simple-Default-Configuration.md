@@ -40,8 +40,8 @@ services:
 ```
 
 ## settings.yml
-HOST: docker automatically links containers that are in the same docker-compose file into a single network, but you need to access them by name instead of localhost or ip. Hence, the HOST is nut-upsd, and not localhost as in the default example. 
-PASSWORD: change it to the password in the docker compose. 
+- HOST: docker automatically links containers that are in the same docker-compose file into a single network, but you need to access them by name instead of localhost or ip. Hence, the HOST is nut-upsd, and not localhost as in the default example. 
+- PASSWORD: change it to the password in the docker compose. 
 
 ```yml
 NUT_SERVERS:
