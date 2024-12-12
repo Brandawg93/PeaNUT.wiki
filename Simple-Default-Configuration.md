@@ -3,7 +3,7 @@ I had to do some googling and spend a good 30 minutes messing with the configura
 SSH into your device and decide where you want the docker-compose.yml and configuration.yml files to live. Personally I am partial to the ```/home/<user>/peanut``` path, which is what I'll be using. 
 
 ## What you must do:
-- Replace ```<user>``` in the configuration with your own user. 
+- Replace ```<user>``` in the docker-compose.yml with your own. For example, the default ubuntu user is "ubuntu". 
 - create a "peanut" directory (folder) in the /home/<user> directory.
 - create a docker-compose.yml and a settings.yml in the peanut directory.
 
@@ -31,7 +31,7 @@ services:
     image: brandawg93/peanut:latest
     container_name: peanut
     volumes:
-      - /home/andrei/peanut:/config
+      - /home/<user>/peanut:/config
     ports:
       - 8080:8080
     environment:
