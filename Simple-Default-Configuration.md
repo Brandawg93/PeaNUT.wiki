@@ -1,4 +1,6 @@
-I had to do some googling and spend a good 30 minutes messing with the configuration to get it working, so I think providing better defaults users can just take, copy, paste and get everything working is a good idea. Especially for when you are running it on a dedicated Raspberry Pi Zero or similar to monitor your UPS. 
+I had to do some googling and spend a good 30 minutes messing with the configuration to get it working, so I think providing better defaults users can just take, copy, paste and get everything working is a good idea. 
+
+This is for running a dedicated Raspberry Pi Zero or similar per UPS. 
 
 SSH into your device and decide where you want the docker-compose.yml and configuration.yml files to live. Personally I am partial to the ```/home/<user>/peanut``` path, which is what I'll be using. 
 
