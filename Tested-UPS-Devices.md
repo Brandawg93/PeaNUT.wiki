@@ -14,6 +14,7 @@ Manufacturer | Model | Driver | Status | Notes |
 CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
 CPS | CP1500PFCRM2U | usbhid-ups | ✅ |  |
+CPS | ABMT1500 | usbhid-ups | ✅ |  |
 CPS | CP900AVR2 | usbhid-ups | ✅ |  |
 CPS | CST135XLU | usbhid-ups | ✅ |  |
 CPS | EC850LCD | usbhid-ups | ✅ | |
