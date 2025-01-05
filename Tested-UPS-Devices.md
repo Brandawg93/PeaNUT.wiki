@@ -12,6 +12,7 @@ Not Operational = ❌
 Manufacturer | Model | Driver | Status | Notes |
 ------------ | ----- | ------ | ------ | ----- |
 CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
+CPS | BR700ELCD | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
 CPS | CP1500PFCRM2U | usbhid-ups | ✅ |  |
 CPS | ABMT1500 | usbhid-ups | ✅ |   |
