@@ -51,11 +51,10 @@ NUT_SERVERS:
     PORT: 3493
     USERNAME: upsmon
     PASSWORD: supersecretpassword1234
-INFLUX_HOST: ''
-INFLUX_TOKEN: ''
-INFLUX_ORG: ''
-INFLUX_BUCKET: ''
-INFLUX_INTERVAL: 10
+INFLUX_HOST=http://influxdb:8086/
+INFLUX_TOKEN=super_secret_token
+INFLUX_ORG=home
+INFLUX_BUCKET=ups
 ```
 
 Given these settings, the whole system should start up without any more configuration required on your end. 
