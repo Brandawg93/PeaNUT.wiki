@@ -32,6 +32,7 @@ Eaton | 5E 900 G2 | usbhid-ups | ✅ |  |
 Eaton | 5PX 1500IRT | netxml-ups | ✅ |  |
 Eaton | Eaton 5E 1600 G2 | usbhid-ups | ✅ |  |
 Eaton | Ellipse PRO 650 | usbhid-ups | ✅ |  |
+APC | Smart-UPS 1000 | usbhid-ups | ✅ |  |
 APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
 APC | Back-UPS BX950MI | usbhid-ups | ✅ | No "Output Voltage" |
 APC | Back-UPS ES 600M1 | usbhid-ups | ✅ | No "Output Voltage" |
@@ -44,3 +45,4 @@ APC | Back-UPS BE850G2-GR | usbhid-ups | ✅ | No "Output Voltage" |
 PPC | PowerWalker VI 2200 SHL | usbhid-ups | ✅ | Serial number always zeros |
 Synology | All NAS Models | usbhid-ups | ✅ | No "Current Load" |
 Tecnoware | ERA PLUS 1100 | nutdrv_qx | ✅ | |
+Tecnoware | ERA PLUS 1100VA | nutdrv_qx | ✅ | |
