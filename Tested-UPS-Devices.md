@@ -26,6 +26,7 @@ APC | Back-UPS XS 1050M | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 1500G | usbhid-ups | ✅ |  |
 APC | Back-UPS 1500M2 | usbhid-ups | ✅ |  |
 APC | Back-UPS RS 1200SI | usbhid-ups | ✅ |  |
+APC | Back-UPS ES 850G2 | usbhid-ups | ✅ |  |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
 Eaton | 3S 850 | usbhid-ups | ✅ |  |
 Eaton | 5E 900 G2 | usbhid-ups | ✅ |  |
