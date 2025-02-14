@@ -15,6 +15,7 @@ CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
 CPS | BR700ELCD | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
 CPS | CP1500PFCRM2U | usbhid-ups | ✅ |  |
+CPS | CP1300EPFCLCD | nutdrv_qx | ✅ |  |
 CPS | ABMT1500 | usbhid-ups | ✅ |   |
 CPS | ABST800 | usbhid-ups | ✅ | Serial number blank |
 CPS | CP900AVR2 | usbhid-ups | ✅ |  |
