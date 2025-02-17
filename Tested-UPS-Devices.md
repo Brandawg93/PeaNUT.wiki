@@ -14,11 +14,13 @@ Manufacturer | Model | Driver | Status | Notes |
 CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
 CPS | BR700ELCD | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
+CPS | CP1500PFCLCDa | usbhid-ups | ✅ | Output voltage reads higher than actual |
 CPS | CP1500PFCRM2U | usbhid-ups | ✅ |  |
 CPS | CP1300EPFCLCD | nutdrv_qx | ✅ |  |
 CPS | ABMT1500 | usbhid-ups | ✅ |   |
 CPS | ABST800 | usbhid-ups | ✅ | Serial number blank |
 CPS | CP900AVR2 | usbhid-ups | ✅ |  |
+CPS | CP1350C (CP1350AVR) | usbhid-ups | ✅ |  |
 CPS | CST135XLU | usbhid-ups | ✅ |  |
 CPS | EC850LCD | usbhid-ups | ✅ | |
 CPS | LX1325GU | usbhid-ups | ✅ |  |
@@ -35,6 +37,7 @@ Eaton | 5E 900 G2 | usbhid-ups | ✅ |  |
 Eaton | 5PX 1500IRT | netxml-ups | ✅ |  |
 Eaton | Eaton 5E 1600 G2 | usbhid-ups | ✅ |  |
 Eaton | Ellipse PRO 650 | usbhid-ups | ✅ |  |
+APC | Smart-UPS 600 | apcsmart | ✅ |  |
 APC | Smart-UPS 1000 | usbhid-ups | ✅ |  |
 APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
 APC | Back-UPS BX950MI | usbhid-ups | ✅ | No "Output Voltage" |
