@@ -31,6 +31,7 @@ APC | Back-UPS XS 1500G | usbhid-ups | ✅ |  |
 APC | Back-UPS 1500M2 | usbhid-ups | ✅ |  |
 APC | Back-UPS RS 1200SI | usbhid-ups | ✅ |  |
 APC | Back-UPS ES 850G2 | usbhid-ups | ✅ |  |
+APC | APC Back-UPS BX750MI | usbhid-ups | ✅ |  |
 Eaton | Ellipse Eco 650 | usbhid-ups | ✅ | Serial Number 000000000 |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
 Eaton | 3S 850 | usbhid-ups | ✅ |  |
