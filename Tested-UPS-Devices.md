@@ -32,6 +32,8 @@ APC | Back-UPS 1500M2 | usbhid-ups | ✅ |  |
 APC | Back-UPS RS 1200SI | usbhid-ups | ✅ |  |
 APC | Back-UPS ES 850G2 | usbhid-ups | ✅ |  |
 APC | APC Back-UPS BX750MI | usbhid-ups | ✅ |  |
+APC | Back-UPS ES 700G | usbhid-ups | ✅ |  |
+APC | Back-UPS XS 950U | usbhid-ups | ✅ |  |
 Eaton | Ellipse Eco 650 | usbhid-ups | ✅ | Serial Number 000000000 |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
 Eaton | 3S 850 | usbhid-ups | ✅ |  |
@@ -39,6 +41,7 @@ Eaton | 5E 900 G2 | usbhid-ups | ✅ |  |
 Eaton | 5PX 1500IRT | netxml-ups | ✅ |  |
 Eaton | Eaton 5E 1600 G2 | usbhid-ups | ✅ |  |
 Eaton | Ellipse PRO 650 | usbhid-ups | ✅ |  |
+Eaton | Ellipse ECO 1600 | usbhid-ups | ✅ |  |
 APC | Smart-UPS 600 | apcsmart | ✅ |  |
 APC | Smart-UPS 1000 | usbhid-ups | ✅ |  |
 APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
