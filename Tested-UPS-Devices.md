@@ -37,6 +37,7 @@ APC | Back-UPS XS 950U | usbhid-ups | ✅ |  |
 Eaton | Ellipse Eco 650 | usbhid-ups | ✅ | Serial Number 000000000 |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
 Eaton | 3S 550 | usbhid-ups | ✅ |  |
+Eaton | 5P 650 | usbhid-ups | ✅ |  |
 Eaton | 3S 850 | usbhid-ups | ✅ |  |
 Eaton | 5E 900 G2 | usbhid-ups | ✅ |  |
 Eaton | 5PX 1500IRT | netxml-ups | ✅ |  |
