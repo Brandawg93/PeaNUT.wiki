@@ -53,7 +53,7 @@ APC | Smart-UPS SUA2200RM2U w/ AP9617 | snmp-ups | ✅ | |
 APC | Smart-UPS SMT2200RM2UC | usbhid-ups | ✅ | No "Current Load" |
 APC | Smart-UPS SMT2200RMI2U | usbhid-ups | ✅ | No "Current Load" |
 APC | Smart-UPS SMT1500RM2U | usbhid-ups | ✅ | No "Current Load" |
-APC | Smart-UPS SMT1000RMI2UC | snmp-ups | ✅ | |
+APC | Smart-UPS SMT1000RMI2UC with AP9640 | snmp-ups | ✅ | |
 APC | Smart-UPS SMT750I | usbhid-ups | ✅ | No "Current Load" |
 APC | Back-UPS BE750G | usbhid-ups | ✅ | No "Output Voltage" |
 APC | Back-UPS BE850G2-GR | usbhid-ups | ✅ | No "Output Voltage" |
