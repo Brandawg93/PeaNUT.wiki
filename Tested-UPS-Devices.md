@@ -13,6 +13,7 @@ Manufacturer | Model | Driver | Status | Notes |
 ------------ | ----- | ------ | ------ | ----- |
 CPS | BRG1500AVRLCD | usbhid-ups | ✅ |  |
 CPS | BR700ELCD | usbhid-ups | ✅ |  |
+CPS | BR1000ELCD | usbhid-ups | ✅ |  |
 CPS | CP1500AVRLCD3 | usbhid-ups | ✅ | Battery mfr. date shows as "CPS". Self tests do not appear to work. |
 CPS | CP1500PFCLCD | usbhid-ups | ✅ |  |
 CPS | CP1500PFCLCDa | usbhid-ups | ✅ | Output voltage reads higher than actual |
