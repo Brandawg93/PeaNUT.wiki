@@ -61,7 +61,7 @@ APC | Back-UPS BE750G | usbhid-ups | ✅ | No "Output Voltage" |
 APC | Back-UPS BE850G2-GR | usbhid-ups | ✅ | No "Output Voltage" |
 APC | Back-UPS RS 900G | usbhid-ups | ✅ | No "Output Voltage" |
 PPC | PowerWalker VI 2200 SHL | usbhid-ups | ✅ | Serial number always zeros |
-BlueWalker | BlueWalker VI 850 SH | usbhid-ups | ✅ | Serial number always zeros, similar to PowerWalker, Phoenixtec devices |
+PPC | BlueWalker VI 850 SH | usbhid-ups | ✅ | Serial number always zeros, similar to PowerWalker, Phoenixtec devices |
 Synology | All NAS Models | usbhid-ups | ✅ | No "Current Load" |
 Tecnoware | ERA PLUS 1100 | nutdrv_qx | ✅ | |
 Tecnoware | ERA PLUS 1100VA | nutdrv_qx | ✅ | |
