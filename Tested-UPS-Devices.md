@@ -47,6 +47,7 @@ Eaton | 5PX 2200IRT | usbhid-ups | ✅ |  |
 Eaton | Eaton 5E 1600 G2 | usbhid-ups | ✅ |  |
 Eaton | Ellipse PRO 650 | usbhid-ups | ✅ |  |
 Eaton | Ellipse ECO 1600 | usbhid-ups | ✅ |  |
+Eaton | various models (SNMP mode) Eaton Gigabit Network Card (Network-M2) | snmp-ups (experimental) | ✅ |  |
 APC | Smart-UPS 600 | apcsmart | ✅ |  |
 APC | Smart-UPS 1000 | usbhid-ups | ✅ |  |
 APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
