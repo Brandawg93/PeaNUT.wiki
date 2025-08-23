@@ -80,10 +80,11 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
         
-        # Fix static assets paths for base path
+        # Comprehensive static assets path fixing for base path
         set $url_prefix peanut;
         sub_filter          '/_next/'          '/$url_prefix/_next/';
         sub_filter          '/icon.svg'        '/$url_prefix/icon.svg';
+        sub_filter          '/favicon.ico'     '/$url_prefix/favicon.ico';
         sub_filter_once     off;
         sub_filter_types    *;
     }
@@ -107,10 +108,11 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
         
-        # Fix static assets paths for base path
+        # Comprehensive static assets path fixing for base path
         set $url_prefix peanut;
         sub_filter          '/_next/'          '/$url_prefix/_next/';
         sub_filter          '/icon.svg'        '/$url_prefix/icon.svg';
+        sub_filter          '/favicon.ico'     '/$url_prefix/favicon.ico';
         sub_filter_once     off;
         sub_filter_types    *;
     }
@@ -145,6 +147,7 @@ server {
         set $url_prefix peanut;
         sub_filter          '/_next/'          '/$url_prefix/_next/';
         sub_filter          '/icon.svg'        '/$url_prefix/icon.svg';
+        sub_filter          '/favicon.ico'     '/$url_prefix/favicon.ico';
         sub_filter_once     off;
         sub_filter_types    *;
     }
@@ -181,6 +184,7 @@ server {
         AddOutputFilterByType SUBSTITUTE text/html
         Substitute "s|/_next/|/peanut/_next/|i"
         Substitute "s|/icon.svg|/peanut/icon.svg|i"
+        Substitute "s|/favicon.ico|/peanut/favicon.ico|i"
     </Location>
 </VirtualHost>
 ```
@@ -206,6 +210,7 @@ server {
         AddOutputFilterByType SUBSTITUTE text/html
         Substitute "s|/_next/|/peanut/_next/|i"
         Substitute "s|/icon.svg|/peanut/icon.svg|i"
+        Substitute "s|/favicon.ico|/peanut/favicon.ico|i"
     </Location>
 </VirtualHost>
 ```
@@ -346,6 +351,7 @@ http {
             set $url_prefix peanut;
             sub_filter          '/_next/'          '/$url_prefix/_next/';
             sub_filter          '/icon.svg'        '/$url_prefix/icon.svg';
+            sub_filter          '/favicon.ico'     '/$url_prefix/favicon.ico';
             sub_filter_once     off;
             sub_filter_types    *;
         }
@@ -359,20 +365,37 @@ http {
 
 #### 1. Static Assets Not Loading (404 Errors)
 
-**Symptoms:** Images, CSS, JS files return 404 errors when accessed under base path.
+**Symptoms:** Images, CSS, JS files, favicon, or fonts return 404 errors when accessed under base path.
 
-**Solution:** Ensure your reverse proxy configuration includes the `sub_filter` directives (nginx) or equivalent substitutions (Apache) to rewrite static asset paths.
+**Solution:** Ensure your reverse proxy configuration includes comprehensive `sub_filter` directives (nginx) or equivalent substitutions (Apache) to rewrite static asset paths.
 
 **Example (Nginx):**
 ```nginx
 set $url_prefix peanut;
 sub_filter          '/_next/'          '/$url_prefix/_next/';
 sub_filter          '/icon.svg'        '/$url_prefix/icon.svg';
+sub_filter          '/favicon.ico'     '/$url_prefix/favicon.ico';
 sub_filter_once     off;
 sub_filter_types    *;
 ```
 
-#### 2. Infinite Redirects
+**Example (Apache):**
+```apache
+AddOutputFilterByType SUBSTITUTE text/html
+Substitute "s|/_next/|/peanut/_next/|i"
+Substitute "s|/icon.svg|/peanut/icon.svg|i"
+Substitute "s|/favicon.ico|/peanut/favicon.ico|i"
+```
+
+#### 2. Font Preload Issues
+
+**Symptoms:** Browser console shows warnings about unused preload resources, or font files fail to load with 404 errors.
+
+**Solution:** The `/_next/` sub_filter rule should handle most font preload issues, but if you encounter specific font loading problems, ensure your reverse proxy is properly rewriting all `/_next/static/media/` paths.
+
+**Debug:** Check browser developer tools Network tab for any font files (`.woff2`, `.woff`, `.ttf`) that are being requested without the base path prefix.
+
+#### 3. Infinite Redirects
 
 **Symptoms:** Browser shows "too many redirects" error.
 
@@ -392,13 +415,13 @@ location /peanut {
 }
 ```
 
-#### 3. API Endpoints Not Working
+#### 4. API Endpoints Not Working
 
 **Symptoms:** API calls return 404 or incorrect responses.
 
 **Solution:** Verify that the `BASE_PATH` environment variable is set correctly and that your reverse proxy is forwarding all headers properly.
 
-#### 4. Authentication Issues
+#### 5. Authentication Issues
 
 **Symptoms:** Login fails or authentication doesn't work properly.
 
@@ -430,6 +453,12 @@ location /peanut {
    docker exec PeaNUT env | grep BASE_PATH
    ```
 
+5. **Test static assets directly:**
+   ```bash
+   curl -I http://your-domain.com/peanut/favicon.ico
+   curl -I http://your-domain.com/peanut/_next/static/css/app.css
+   ```
+
 ### Testing Your Configuration
 
 1. **Test the base path:**
@@ -445,12 +474,15 @@ location /peanut {
 3. **Test static assets:**
    ```bash
    curl -I http://your-domain.com/peanut/_next/static/css/app.css
+   curl -I http://your-domain.com/peanut/favicon.ico
+   curl -I http://your-domain.com/peanut/icon.svg
    ```
 
 4. **Test in browser:**
    - Navigate to `http://your-domain.com/peanut`
    - Check browser developer tools for any 404 errors
-   - Verify that all images and styles load correctly
+   - Verify that all images, styles, and fonts load correctly
+   - Check the Network tab for any failed requests
 
 ## Additional Resources
 
