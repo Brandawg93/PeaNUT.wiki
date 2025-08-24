@@ -66,7 +66,11 @@ With `BASE_PATH=/peanut` configured:
 
 ## Nginx Configuration
 
-### Basic Configuration
+### Method 1: HTML Substitution (Recommended)
+
+This method modifies the HTML response to rewrite static asset paths.
+
+#### Basic Configuration
 
 ```nginx
 server {
@@ -74,7 +78,7 @@ server {
     server_name your-domain.com;
 
     location /peanut {
-        proxy_pass http://localhost:8080/peanut;
+        proxy_pass http://127.0.0.1:8080/peanut;  # Use IPv4 address to avoid IPv6 issues
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -91,7 +95,7 @@ server {
 }
 ```
 
-### SSL Configuration
+#### SSL Configuration
 
 ```nginx
 server {
@@ -102,7 +106,7 @@ server {
     ssl_certificate_key /path/to/your/private.key;
 
     location /peanut {
-        proxy_pass http://localhost:8080/peanut;
+        proxy_pass http://127.0.0.1:8080/peanut;  # Use IPv4 address to avoid IPv6 issues
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -126,6 +130,90 @@ server {
 }
 ```
 
+### Method 2: URL Rewriting (Alternative)
+
+This method rewrites URLs at the proxy level without modifying HTML content.
+
+#### Basic Configuration
+
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+
+    # Reverse proxy configuration
+    location /peanut {
+        proxy_pass          http://127.0.0.1:8080/peanut;  # Use IPv4 address to avoid IPv6 issues
+        proxy_http_version  1.1;
+        proxy_set_header    Host               $host;
+        proxy_set_header    X-Real-IP          $remote_addr;
+        proxy_set_header    X-Forwarded-For    $proxy_add_x_forwarded_for;
+        proxy_set_header    X-Forwarded-Proto  $scheme;
+    }
+
+    # Rewrite static assets when and only when the referer comes from PeaNUT
+    if ($http_referer ~ ^https?://[^/]+/peanut/?$) {
+        set $peanut_base_url /peanut;   # NOTE: variable in Nginx is globally visible
+        
+        rewrite  ^/_next/static/(.+)    $peanut_base_url/_next/static/$1;
+        rewrite  ^/favicon.ico([?].+)*  $peanut_base_url/favicon.ico$1;
+        rewrite  ^/icon.svg([?].+)*     $peanut_base_url/icon.svg$1;
+    }
+}
+```
+
+#### SSL Configuration
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name your-domain.com;
+
+    ssl_certificate /path/to/your/certificate.crt;
+    ssl_certificate_key /path/to/your/private.key;
+
+    # Reverse proxy configuration
+    location /peanut {
+        proxy_pass          http://127.0.0.1:8080/peanut;  # Use IPv4 address to avoid IPv6 issues
+        proxy_http_version  1.1;
+        proxy_set_header    Host               $host;
+        proxy_set_header    X-Real-IP          $remote_addr;
+        proxy_set_header    X-Forwarded-For    $proxy_add_x_forwarded_for;
+        proxy_set_header    X-Forwarded-Proto  $scheme;
+    }
+
+    # Rewrite static assets when and only when the referer comes from PeaNUT
+    if ($http_referer ~ ^https?://[^/]+/peanut/?$) {
+        set $peanut_base_url /peanut;
+        
+        rewrite  ^/_next/static/(.+)    $peanut_base_url/_next/static/$1;
+        rewrite  ^/favicon.ico([?].+)*  $peanut_base_url/favicon.ico$1;
+        rewrite  ^/icon.svg([?].+)*     $peanut_base_url/icon.svg$1;
+    }
+}
+
+# Redirect HTTP to HTTPS
+server {
+    listen 80;
+    server_name your-domain.com;
+    return 301 https://$server_name$request_uri;
+}
+```
+
+### Method Comparison
+
+| Aspect | Method 1: HTML Substitution | Method 2: URL Rewriting |
+|--------|---------------------------|------------------------|
+| **Reliability** | ✅ Always works | ⚠️ Depends on referer headers |
+| **Performance** | ❌ HTML parsing overhead | ✅ Direct URL rewriting |
+| **Compression** | ❌ May require disabling gzip | ✅ Supports compression |
+| **Preload Issues** | ❌ Can cause font preload problems | ✅ No preload issues |
+| **404 Errors** | ❌ Can cause server log noise | ✅ Clean logs |
+| **Complexity** | ✅ Simple to understand | ⚠️ More complex logic |
+| **Browser Compatibility** | ✅ Works with all browsers | ⚠️ May not work with some clients |
+
+**Recommendation**: Use Method 1 (HTML Substitution) for most cases. Use Method 2 (URL Rewriting) if you need better performance, support compression, or want cleaner server logs.
+
 ### Multiple Applications
 
 ```nginx
@@ -138,7 +226,7 @@ server {
 
     # PeaNUT application
     location /peanut {
-        proxy_pass http://localhost:8080/peanut;
+        proxy_pass http://127.0.0.1:8080/peanut;  # Use IPv4 address to avoid IPv6 issues
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -154,7 +242,7 @@ server {
 
     # Another application
     location /other-app {
-        proxy_pass http://localhost:8081;
+        proxy_pass http://127.0.0.1:8081;  # Use IPv4 address to avoid IPv6 issues
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -165,20 +253,22 @@ server {
 
 ## Apache Configuration
 
-### Basic Configuration
+### Method 1: HTML Substitution (Recommended)
+
+#### Basic Configuration
 
 ```apache
 <VirtualHost *:80>
     ServerName your-domain.com
 
     ProxyPreserveHost On
-    ProxyPass /peanut http://localhost:8080/peanut
-    ProxyPassReverse /peanut http://localhost:8080/peanut
+    ProxyPass /peanut http://127.0.0.1:8080/peanut
+    ProxyPassReverse /peanut http://127.0.0.1:8080/peanut
 
     # Fix static assets paths
     <Location /peanut>
-        ProxyPass http://localhost:8080/peanut
-        ProxyPassReverse http://localhost:8080/peanut
+        ProxyPass http://127.0.0.1:8080/peanut
+        ProxyPassReverse http://127.0.0.1:8080/peanut
         
         # Use mod_substitute to fix static asset paths
         AddOutputFilterByType SUBSTITUTE text/html
@@ -189,7 +279,7 @@ server {
 </VirtualHost>
 ```
 
-### SSL Configuration
+#### SSL Configuration
 
 ```apache
 <VirtualHost *:443>
@@ -200,12 +290,12 @@ server {
     SSLCertificateKeyFile /path/to/your/private.key
 
     ProxyPreserveHost On
-    ProxyPass /peanut http://localhost:8080/peanut
-    ProxyPassReverse /peanut http://localhost:8080/peanut
+    ProxyPass /peanut http://127.0.0.1:8080/peanut
+    ProxyPassReverse /peanut http://127.0.0.1:8080/peanut
 
     <Location /peanut>
-        ProxyPass http://localhost:8080/peanut
-        ProxyPassReverse http://localhost:8080/peanut
+        ProxyPass http://127.0.0.1:8080/peanut
+        ProxyPassReverse http://127.0.0.1:8080/peanut
         
         AddOutputFilterByType SUBSTITUTE text/html
         Substitute "s|/_next/|/peanut/_next/|i"
@@ -215,13 +305,36 @@ server {
 </VirtualHost>
 ```
 
+### Method 2: URL Rewriting (Alternative)
+
+Apache can also use `mod_rewrite` for URL rewriting, similar to the nginx approach:
+
+```apache
+<VirtualHost *:80>
+    ServerName your-domain.com
+
+    ProxyPreserveHost On
+    ProxyPass /peanut http://127.0.0.1:8080/peanut
+    ProxyPassReverse /peanut http://127.0.0.1:8080/peanut
+
+    # Rewrite static assets based on referer
+    RewriteEngine On
+    RewriteCond %{HTTP_REFERER} ^https?://[^/]+/peanut/?$
+    RewriteRule ^/_next/static/(.+)$ /peanut/_next/static/$1 [L]
+    RewriteCond %{HTTP_REFERER} ^https?://[^/]+/peanut/?$
+    RewriteRule ^/favicon\.ico(.*)$ /peanut/favicon.ico$1 [L]
+    RewriteCond %{HTTP_REFERER} ^https?://[^/]+/peanut/?$
+    RewriteRule ^/icon\.svg(.*)$ /peanut/icon.svg$1 [L]
+</VirtualHost>
+```
+
 ## Caddy Configuration
 
 ### Basic Configuration
 
 ```caddyfile
 your-domain.com {
-    reverse_proxy /peanut/* localhost:8080 {
+    reverse_proxy /peanut/* 127.0.0.1:8080 {
         header_up Host {host}
         header_up X-Real-IP {remote_host}
         header_up X-Forwarded-For {remote_host}
@@ -234,7 +347,7 @@ your-domain.com {
     }
     
     handle @peanut {
-        reverse_proxy localhost:8080 {
+        reverse_proxy 127.0.0.1:8080 {
             header_up Host {host}
             header_up X-Real-IP {remote_host}
             header_up X-Forwarded-For {remote_host}
@@ -363,13 +476,29 @@ http {
 
 ### Common Issues
 
-#### 1. Static Assets Not Loading (404 Errors)
+#### 1. Connection Refused Errors
+
+**Symptoms:** Nginx logs show "connection refused: ... [::]1:8080 ..." errors.
+
+**Solution:** Use `127.0.0.1` instead of `localhost` in your `proxy_pass` directive to avoid IPv6 resolution issues.
+
+**Correct:**
+```nginx
+proxy_pass http://127.0.0.1:8080/peanut;
+```
+
+**Incorrect:**
+```nginx
+proxy_pass http://localhost:8080/peanut;  # May resolve to IPv6 [::]1
+```
+
+#### 2. Static Assets Not Loading (404 Errors)
 
 **Symptoms:** Images, CSS, JS files, favicon, or fonts return 404 errors when accessed under base path.
 
 **Solution:** Ensure your reverse proxy configuration includes comprehensive `sub_filter` directives (nginx) or equivalent substitutions (Apache) to rewrite static asset paths.
 
-**Example (Nginx):**
+**Example (Nginx Method 1):**
 ```nginx
 set $url_prefix peanut;
 sub_filter          '/_next/'          '/$url_prefix/_next/';
@@ -377,6 +506,16 @@ sub_filter          '/icon.svg'        '/$url_prefix/icon.svg';
 sub_filter          '/favicon.ico'     '/$url_prefix/favicon.ico';
 sub_filter_once     off;
 sub_filter_types    *;
+```
+
+**Example (Nginx Method 2):**
+```nginx
+if ($http_referer ~ ^https?://[^/]+/peanut/?$) {
+    set $peanut_base_url /peanut;
+    rewrite  ^/_next/static/(.+)    $peanut_base_url/_next/static/$1;
+    rewrite  ^/favicon.ico([?].+)*  $peanut_base_url/favicon.ico$1;
+    rewrite  ^/icon.svg([?].+)*     $peanut_base_url/icon.svg$1;
+}
 ```
 
 **Example (Apache):**
@@ -387,15 +526,17 @@ Substitute "s|/icon.svg|/peanut/icon.svg|i"
 Substitute "s|/favicon.ico|/peanut/favicon.ico|i"
 ```
 
-#### 2. Font Preload Issues
+#### 3. Font Preload Issues
 
 **Symptoms:** Browser console shows warnings about unused preload resources, or font files fail to load with 404 errors.
 
-**Solution:** The `/_next/` sub_filter rule should handle most font preload issues, but if you encounter specific font loading problems, ensure your reverse proxy is properly rewriting all `/_next/static/media/` paths.
+**Solution:** 
+- **Method 1**: The `/_next/` sub_filter rule should handle most font preload issues
+- **Method 2**: URL rewriting avoids preload issues entirely
 
 **Debug:** Check browser developer tools Network tab for any font files (`.woff2`, `.woff`, `.ttf`) that are being requested without the base path prefix.
 
-#### 3. Infinite Redirects
+#### 4. Infinite Redirects
 
 **Symptoms:** Browser shows "too many redirects" error.
 
@@ -404,24 +545,24 @@ Substitute "s|/favicon.ico|/peanut/favicon.ico|i"
 **Correct:**
 ```nginx
 location /peanut {
-    proxy_pass http://localhost:8080/peanut;
+    proxy_pass http://127.0.0.1:8080/peanut;
 }
 ```
 
 **Incorrect:**
 ```nginx
 location /peanut {
-    proxy_pass http://localhost:8080;  # Missing /peanut
+    proxy_pass http://127.0.0.1:8080;  # Missing /peanut
 }
 ```
 
-#### 4. API Endpoints Not Working
+#### 5. API Endpoints Not Working
 
 **Symptoms:** API calls return 404 or incorrect responses.
 
 **Solution:** Verify that the `BASE_PATH` environment variable is set correctly and that your reverse proxy is forwarding all headers properly.
 
-#### 5. Authentication Issues
+#### 6. Authentication Issues
 
 **Symptoms:** Login fails or authentication doesn't work properly.
 
@@ -436,7 +577,7 @@ location /peanut {
 
 2. **Test direct access:**
    ```bash
-   curl http://localhost:8080/peanut/api/ping
+   curl http://127.0.0.1:8080/peanut/api/ping
    ```
 
 3. **Check reverse proxy logs:**
