@@ -24,6 +24,7 @@ CPS | ABST800 | usbhid-ups | ✅ | Serial number blank |
 CPS | CP900AVR2 | usbhid-ups | ✅ |  |
 CPS | CP1350C (CP1350AVR) | usbhid-ups | ✅ |  |
 CPS | CST135XLU | usbhid-ups | ✅ |  |
+CPS | CST150XLU | usbhid-ups | ✅ |  |
 CPS | EC850LCD | usbhid-ups | ✅ | |
 CPS | LX1325GU | usbhid-ups | ✅ |  |
 CPS | OR2200LCDRT2U | usbhid-ups | ✅ |  |
