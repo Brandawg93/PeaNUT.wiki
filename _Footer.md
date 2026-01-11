@@ -1,0 +1,1 @@
+CPS, ST650U, USBHID-UPS, STATUS: works, Comment: No "Current Load"
