@@ -29,6 +29,7 @@ CPS | EC850LCD | usbhid-ups | ✅ | |
 CPS | LX1325GU | usbhid-ups | ✅ |  |
 CPS | OR2200LCDRT2U | usbhid-ups | ✅ |  |
 CPS | OR500LCDRM1Ua | usbhid-ups | ✅ |  |
+CPS | UT850EG | usbhid-ups | ✅ |  |
 APC | Back-UPS Pro BR1350MS | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 1050M | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 1500G | usbhid-ups | ✅ |  |
