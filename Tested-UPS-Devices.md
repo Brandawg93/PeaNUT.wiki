@@ -56,6 +56,7 @@ Eaton | various models (SNMP mode) Eaton Gigabit Network Card (Network-M2) | snm
 APC | Smart-UPS 600 | apcsmart | ✅ |  |
 APC | Smart-UPS 750 | usbhid-up | ✅ | No "Current Load" |
 APC | Smart-UPS 1000 | usbhid-ups | ✅ |  |
+APC | Smart-UPS C 1000 | usbhid-ups | ✅ | No "Current Load" |
 APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
 APC | Back-UPS BX950MI | usbhid-ups | ✅ | No "Output Voltage" |
 APC | Back-UPS ES 600M1 | usbhid-ups | ✅ | No "Output Voltage" |
