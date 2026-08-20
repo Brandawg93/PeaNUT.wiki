@@ -31,6 +31,7 @@ CPS | OR2200LCDRT2U | usbhid-ups | ✅ |  |
 CPS | OR500LCDRM1Ua | usbhid-ups | ✅ |  |
 CPS | UT850EG | usbhid-ups | ✅ | Self tests do also work. | 
 CPS | CP1600EPFCLCD | usbhid-ups | ✅ | 1600VA/1000W. Battery mfr. date shows as "CPS". |
+CPS | PR1500ERT2U | usbhid-ups | ✅ |  |
 APC | Back-UPS Pro BR1350MS | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 1050M | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 1500G | usbhid-ups | ✅ |  |
@@ -53,7 +54,7 @@ Eaton | Ellipse PRO 650 | usbhid-ups | ✅ |  |
 Eaton | Ellipse ECO 1600 | usbhid-ups | ✅ |  |
 Eaton | various models (SNMP mode) Eaton Gigabit Network Card (Network-M2) | snmp-ups (experimental) | ✅ |  |
 APC | Smart-UPS 600 | apcsmart | ✅ |  |
-APC | Smart-UPS 750 | apcsmart | ✅ | No "Current Load" |
+APC | Smart-UPS 750 | usbhid-up | ✅ | No "Current Load" |
 APC | Smart-UPS 1000 | usbhid-ups | ✅ |  |
 APC | Smart-UPS C 1500 | usbhid-ups | ✅ | No "Current Load" |
 APC | Back-UPS BX950MI | usbhid-ups | ✅ | No "Output Voltage" |
