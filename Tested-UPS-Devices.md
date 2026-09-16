@@ -47,6 +47,7 @@ Eaton | 3S 550 | usbhid-ups | ✅ |  |
 Eaton | 5P 650 | usbhid-ups | ✅ |  |
 Eaton | 3S 850 | usbhid-ups | ✅ |  |
 Eaton | 5E 900 G2 | usbhid-ups | ✅ |  |
+Eaton | 5P 1550 | usbhid-ups | ✅ |  |
 Eaton | 5PX 1500IRT | netxml-ups | ✅ |  |
 Eaton | 5PX 2200IRT | usbhid-ups | ✅ |  |
 Eaton | Eaton 5E 1600 G2 | usbhid-ups | ✅ |  |
