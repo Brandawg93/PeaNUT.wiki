@@ -78,5 +78,5 @@ PPC | BlueWalker VI 850 SH | usbhid-ups | ✅ | Serial number always zeros, simi
 Synology | All NAS Models | usbhid-ups | ✅ | No "Current Load" |
 Tecnoware | ERA PLUS 1100 | nutdrv_qx | ✅ | |
 Tecnoware | ERA PLUS 1100VA | nutdrv_qx | ✅ | |
-Tecnoware | ERA PLUS 1500 | nutdrv_qx | ✅ | Tested and working on 01-OCT-2026 |
+Tecnoware | ERA PLUS 1500 | blazer_usb | ✅ | Manual set up of runtime, serial number, model and manufacturer  |
 Legrand | KEOR PDU 800 | usbhid-ups | ✅ | |
