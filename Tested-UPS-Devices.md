@@ -83,3 +83,4 @@ Tecnoware | ERA PLUS 1100VA | nutdrv_qx | ✅ | |
 Tecnoware | ERA PLUS 1500 | blazer_usb | ✅ | Manual set up of runtime, serial number, model and manufacturer  |
 Legrand | KEOR PDU 800 | usbhid-ups | ✅ | |
 MasterPower | MF-UPS650VA | usbhid-ups | ✅ | USB connection. Parameters and voltages display correctly. |
+PeaNUT Automation Test | Temporary approval workflow verification 2026-11-17 | usbhid-ups | ⚠️ | Temporary automation test; this is not a real device report. The generated wiki entry will be removed after verification.<br><br>### Limitations<br><br>Verify that this heading and these notes are preserved. Literal pipe: input &#124; output. [Report #485](https://github.com/Brandawg93/PeaNUT/issues/485) <!-- tested-device:485:aaabafd6e9ba7c9da65a38c290e4907d3f79c8fb182d6737fafee7f8a59a682a --> |
