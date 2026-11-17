@@ -32,6 +32,7 @@ CPS | OR500LCDRM1Ua | usbhid-ups | ✅ |  |
 CPS | UT850EG | usbhid-ups | ✅ | Self tests do also work. | 
 CPS | CP1600EPFCLCD | usbhid-ups | ✅ | 1600VA/1000W. Battery mfr. date shows as "CPS". |
 CPS | PR1500ERT2U | usbhid-ups | ✅ |  |
+CPS | VP1000ELCD | usbhid-ups | ✅ | Serial number reports "0". Battery mfr. date shows as "CPS". Self tests do not appear to work. |
 APC | Back-UPS Pro BR1350MS | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 1050M | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 1500G | usbhid-ups | ✅ |  |
@@ -41,6 +42,7 @@ APC | Back-UPS ES 850G2 | usbhid-ups | ✅ |  |
 APC | APC Back-UPS BX750MI | usbhid-ups | ✅ |  |
 APC | Back-UPS ES 700G | usbhid-ups | ✅ |  |
 APC | Back-UPS XS 950U | usbhid-ups | ✅ |  |
+APC | Back-UPS BX2200MI | usbhid-ups | ✅ | Tested via USB with NUT 2.8.1 on Debian 13. No output voltage or temperature variables; the output voltage series and temperature chart remain empty. |
 Eaton | Ellipse Eco 650 | usbhid-ups | ✅ | Serial Number 000000000 |
 Eaton | Ellipse Eco 800 | usbhid-ups | ✅ |  |
 Eaton | 3S 550 | usbhid-ups | ✅ |  |
@@ -80,3 +82,4 @@ Tecnoware | ERA PLUS 1100 | nutdrv_qx | ✅ | |
 Tecnoware | ERA PLUS 1100VA | nutdrv_qx | ✅ | |
 Tecnoware | ERA PLUS 1500 | blazer_usb | ✅ | Manual set up of runtime, serial number, model and manufacturer  |
 Legrand | KEOR PDU 800 | usbhid-ups | ✅ | |
+MasterPower | MF-UPS650VA | usbhid-ups | ✅ | USB connection. Parameters and voltages display correctly. |
